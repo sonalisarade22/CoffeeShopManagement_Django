@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h2>Menu</h2>
+
+<div class="items">
+  {% for item in items %}
+
+    <div class="item">
+      <!-- different image for diffrent items code Choose image based on item name -->
+      {% if item.name == 'Americano' %}
+        <img src="{% static 'images/americano.png' %}" alt="{{ item.name }}" class="item-image">
+      {% elif item.name == 'Cappuccino' %}
+        <img src="{% static 'images/cappuccino.png' %}" alt="{{ item.name }}" class="item-image">
+      {% elif item.name == 'Espresso' %}
+        <img src="{% static 'images/espresso.png' %}" alt="{{ item.name }}" class="item-image">
+      {% elif item.name == 'Latte' %}
+        <img src="{% static 'images/latte.png' %}" alt="{{ item.name }}" class="item-image">
+      {% else %}
+        <img src="{% static 'images/default.png' %}" alt="{{ item.name }}" class="item-image">
+      {% endif %}
+    <h3>{{ item.name }}</h3>
+    <p>{{ item.description }}</p>
+    <p>₹{{ item.price|floatformat:2 }}</p>
+
+      <form method="post" action="{% url 'add-to-cart' item.id %}" class="add-to-cart-form">
+        {% csrf_token %}
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+  {% empty %}
+    <p>No items available.</p>
+  {% endfor %}
+</div>
+
+<!--item added to cart message -->
+<div id="menu-message">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+{% endblock %}

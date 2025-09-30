@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Your Cart</h2>
+
+{% if cart_items %}
+<div class="cart-wrapper">
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in cart_items.values %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="cart-summary">
+    <p><strong>Grand Total:</strong> ₹{{ grand_total }}</p>
+     <a href="{% url 'menu' %}" class="btn">Back to Menu</a>
+    <form method="post" action="{% url 'checkout' %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="btn">Proceed to Checkout</button>
+    </form>
+  </div>
+</div>
+{% else %}
+<p class="empty-cart">Your cart is empty. <a href="{% url 'menu' %}">Go back to menu.</a></p>
+{% endif %}
+{% endblock %}
